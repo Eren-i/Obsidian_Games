@@ -1,0 +1,159 @@
+@using System.Globalization
+@{
+    ViewData["Title"] = "Careers";
+    bool isTurkish = CultureInfo.CurrentUICulture.Name == "tr-TR";
+}
+
+<div style="position: relative; height: 100vh; overflow: hidden;">
+    
+    <video autoplay muted loop playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+        <source src="/videos/realoffice.mp4" type="video/mp4">
+    </video>
+    
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6);"></div>
+
+    <div class="container h-100 d-flex flex-column justify-content-center align-items-center text-center position-relative" style="z-index: 2;">
+        <h1 class="display-1 fw-900 text-white text-uppercase mb-4" style="letter-spacing: -2px; text-shadow: 0 10px 30px rgba(0,0,0,0.8);">
+            @(isTurkish ? "Dünyayı Bizimle" : "Entertain the world") <br> 
+            @(isTurkish ? "Eğlendirin" : "with us")
+        </h1>
+        
+        <a href="#jobs" class="btn btn-primary btn-lg rounded-pill px-5 py-3 fw-bold mt-3">
+            @(isTurkish ? "İlanları Gör" : "See Jobs")
+        </a>
+    </div>
+</div>
+
+<div class="bg-black py-5">
+    <div class="container py-5">
+        <h2 class="display-4 fw-bold text-white mb-3">@(isTurkish ? "Takımlarımız" : "Our teams")</h2>
+        <p class="text-secondary mb-5" style="max-width: 600px;">
+            @(isTurkish ? "Mobil endüstride inovasyonu ve mükemmelliği yönlendirmeye kararlıyız." : "We're committed to driving innovation and excellence throughout the mobile industry.")
+        </p>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card bg-dark border-0 text-white overflow-hidden rounded-4 h-100 team-card">
+                    <img src="https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg" class="card-img-top" style="height: 200px; object-fit: cover;">
+                    <div class="card-body p-4">
+                        <h5 class="card-title fw-bold"><i class="bi bi-controller text-primary me-2"></i> Gaming</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-dark border-0 text-white overflow-hidden rounded-4 h-100 team-card">
+                    <img src="https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg" class="card-img-top" style="height: 200px; object-fit: cover;">
+                    <div class="card-body p-4">
+                        <h5 class="card-title fw-bold"><i class="bi bi-phone text-danger me-2"></i> Apps</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-dark border-0 text-white overflow-hidden rounded-4 h-100 team-card">
+                    <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg" class="card-img-top" style="height: 200px; object-fit: cover;">
+                    <div class="card-body p-4">
+                        <h5 class="card-title fw-bold"><i class="bi bi-graph-up-arrow text-warning me-2"></i> Growth</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-dark border-0 text-white overflow-hidden rounded-4 h-100 team-card">
+                    <img src="https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg" class="card-img-top" style="height: 200px; object-fit: cover;">
+                    <div class="card-body p-4">
+                        <h5 class="card-title fw-bold"><i class="bi bi-code-slash text-success me-2"></i> Engineering</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-dark border-0 text-white overflow-hidden rounded-4 h-100 team-card">
+                    <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg" class="card-img-top" style="height: 200px; object-fit: cover;">
+                    <div class="card-body p-4">
+                        <h5 class="card-title fw-bold"><i class="bi bi-lightbulb text-info me-2"></i> Strategy</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-dark border-0 text-white overflow-hidden rounded-4 h-100 team-card">
+                    <img src="https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg" class="card-img-top" style="height: 200px; object-fit: cover;">
+                    <div class="card-body p-4">
+                        <h5 class="card-title fw-bold"><i class="bi bi-building text-secondary me-2"></i> Corporate</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-black py-5">
+    <div class="container">
+        <h2 class="display-4 fw-bold text-white mb-4">@(isTurkish ? "OBSIDIAN'da Çalışmak" : "Working at OBSIDIAN")</h2>
+        
+        <div class="position-relative rounded-5 overflow-hidden shadow-lg" style="height: 600px;">
+            <img src="https://images.pexels.com/photos/3183197/pexels-photo-3183197.jpeg" class="w-100 h-100" style="object-fit: cover; filter: brightness(0.7);">
+            
+            <div class="position-absolute top-50 start-50 translate-middle">
+                <button class="btn btn-danger rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                    <i class="bi bi-play-fill fs-1 text-white" style="margin-left: 5px;"></i>
+                </button>
+            </div>
+            
+            <div class="position-absolute bottom-0 start-0 p-5 text-white">
+                <h3>"@(isTurkish ? "Hızlı öğren ve adapte ol." : "Learn quickly and adapt.")"</h3>
+                <p class="mb-0 fw-bold">- Sarah, Product Manager</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="jobs" class="bg-black py-5">
+    <div class="container py-5">
+        <h2 class="display-4 fw-bold text-white mb-5">@(isTurkish ? "Açık Pozisyonlar" : "Open Positions")</h2>
+
+        <div class="list-group rounded-0">
+            
+            <div class="d-none d-md-flex row text-secondary text-uppercase fw-bold mb-3 px-4" style="font-size: 0.8rem;">
+                <div class="col-4">@(isTurkish ? "Başlık" : "Title")</div>
+                <div class="col-3">@(isTurkish ? "Takım" : "Team")</div>
+                <div class="col-3">@(isTurkish ? "Konum" : "Location")</div>
+                <div class="col-2 text-end"></div>
+            </div>
+
+            <a href="#" class="list-group-item list-group-item-action bg-black text-white border-top border-bottom border-secondary py-4 job-item">
+                <div class="row align-items-center">
+                    <div class="col-md-4 fw-bold fs-5">3D Generalist</div>
+                    <div class="col-md-3 text-secondary">Growth</div>
+                    <div class="col-md-3 text-secondary">Paris</div>
+                    <div class="col-md-2 text-end"><i class="bi bi-chevron-right text-primary"></i></div>
+                </div>
+            </a>
+
+            <a href="#" class="list-group-item list-group-item-action bg-black text-white border-bottom border-secondary py-4 job-item">
+                <div class="row align-items-center">
+                    <div class="col-md-4 fw-bold fs-5">Account Manager Japan</div>
+                    <div class="col-md-3 text-secondary">BeReal</div>
+                    <div class="col-md-3 text-secondary">Tokyo</div>
+                    <div class="col-md-2 text-end"><i class="bi bi-chevron-right text-primary"></i></div>
+                </div>
+            </a>
+
+            <a href="#" class="list-group-item list-group-item-action bg-black text-white border-bottom border-secondary py-4 job-item">
+                <div class="row align-items-center">
+                    <div class="col-md-4 fw-bold fs-5">Founding Engineer</div>
+                    <div class="col-md-3 text-secondary">AI Apps Lab</div>
+                    <div class="col-md-3 text-secondary">Remote</div>
+                    <div class="col-md-2 text-end"><i class="bi bi-chevron-right text-primary"></i></div>
+                </div>
+            </a>
+
+            <a href="#" class="list-group-item list-group-item-action bg-black text-white border-bottom border-secondary py-4 job-item">
+                <div class="row align-items-center">
+                    <div class="col-md-4 fw-bold fs-5">Product Designer</div>
+                    <div class="col-md-3 text-secondary">Wizz</div>
+                    <div class="col-md-3 text-secondary">Hybrid</div>
+                    <div class="col-md-2 text-end"><i class="bi bi-chevron-right text-primary"></i></div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap');
+
+/* --- SAYFA YAPISI (GÜNCELLENDİ) --- */
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    height: 100%; 
+    background-color: #000;
+    overflow-x: hidden; /* Yan taşmayı engelle */
+    overflow-y: auto;   /* Normal sayfalarda aşağı inebilmek için */
+}
+
+/* ÖZEL KİLİT SINIFI: Sadece Ana Sayfada devreye girip çift scroll'u önleyecek */
+.lock-scroll {
+    overflow: hidden !important;
+}
+
+/* KAYDIRMA KONTEYNERİ */
+.scroll-container {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+/* TAM EKRAN BÖLÜMLER */
+.full-screen-section {
+    height: 100vh;
+    width: 100%;
+    scroll-snap-align: start;
+    position: relative;
+    overflow: hidden;
+}
+
+/* YAZI STİLLERİ */
+.hero-title { font-size: 4rem; font-weight: 900; color: white; margin-bottom: 10px; }
+.hero-subtitle { font-size: 1.5rem; color: #ccc; margin-bottom: 40px; }
+
+.game-title-large {
+    font-size: 4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 20px;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.game-desc-large {
+    font-size: 1.5rem;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+/* Mavi Küre */
+.globe {
+    width: 250px; height: 250px;
+    background: radial-gradient(circle at 30% 30%, #00d2ff, #007bff, #000);
+    border-radius: 50%;
+    box-shadow: 0 0 80px rgba(0, 123, 255, 0.6);
+    margin-bottom: 50px;
+}
+
+/* TELEFON ÇERÇEVESİ */
+.phone-frame {
+    position: relative;
+    width: 300px;
+    height: 600px;
+    background: #000;
+    border-radius: 45px;
+    border: 10px solid #000;
+    margin: 0 auto;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    overflow: hidden;
+    transform: rotate(-5deg);
+    transition: transform 0.5s;
+}
+
+.phone-frame:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.phone-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Aşağı Ok İkonu */
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    color: white;
+    font-size: 2rem;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+    40% {transform: translateY(-10px);}
+    60% {transform: translateY(-5px);}
+}
+
+/* --- VOODOO TARZI 3D KÜRE ANİMASYONU --- */
+.sphere-container {
+    position: relative;
+    width: 350px;
+    height: 350px;
+    margin-top: 3rem;
+    transform-style: preserve-3d;
+    animation: rotateSphere 20s infinite linear;
+}
+
+.ring {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 2px solid rgba(0, 162, 255, 0.5);
+    border-radius: 50%;
+    box-shadow: 0 0 25px rgba(0, 119, 255, 0.2);
+}
+
+.ring.one { transform: rotateY(0deg); }
+.ring.two { transform: rotateY(60deg); }
+.ring.three { transform: rotateY(120deg); }
+.ring.four { transform: rotateX(90deg); border-color: rgba(0, 255, 234, 0.5); }
+
+.core {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%; height: 60%;
+    background: radial-gradient(circle, rgba(0, 123, 255, 0.8) 0%, transparent 70%);
+    border-radius: 50%;
+    box-shadow: 0 0 80px rgba(0, 123, 255, 0.6);
+}
+
+@keyframes rotateSphere {
+    0% { transform: rotateX(20deg) rotateY(0deg); }
+    100% { transform: rotateX(20deg) rotateY(360deg); }
+}
+
+/* --- KARANLIK FORM STİLİ --- */
+.form-dark {
+    background-color: #000 !important;
+    border: 1px solid #333 !important;
+    color: #fff !important;
+    border-radius: 12px;
+}
+
+.form-dark:focus {
+    background-color: #000 !important;
+    border-color: #0d6efd !important;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    color: #fff !important;
+}
+
+/* Careers Sayfası Efektleri */
+.team-card {
+    transition: transform 0.3s ease;
+}
+.team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(255,255,255,0.1);
+}
+
+.job-item {
+    transition: background-color 0.2s;
+}
+.job-item:hover {
+    background-color: #111 !important;
+}
+
+/* --- SİTEYE RENK KATAN DOKUNUŞLAR --- */
+.text-gradient {
+    background: linear-gradient(45deg, #007bff, #6f42c1, #00d4ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 900;
+}
+
+.btn-neon {
+    background-color: transparent;
+    border: 2px solid #007bff;
+    color: #fff;
+    border-radius: 50px;
+    padding: 10px 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.2);
+}
+
+.btn-neon:hover {
+    background-color: #007bff;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(0, 123, 255, 0.8), 0 0 40px rgba(0, 123, 255, 0.4);
+    transform: scale(1.05);
+    border-color: #007bff;
+}
+
+.card:hover, .list-group-item:hover {
+    border-color: #007bff !important;
+    box-shadow: 0 0 20px rgba(0, 123, 255, 0.2);
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+}
+
+.navbar {
+    border-bottom: 2px solid transparent;
+    border-image: linear-gradient(to right, #007bff, #6f42c1, #000) 1;
+}

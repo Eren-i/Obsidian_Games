@@ -1,0 +1,96 @@
+@using System.Globalization
+@{
+    ViewData["Title"] = "Contact";
+    bool isTurkish = CultureInfo.CurrentUICulture.Name == "tr-TR";
+    
+    // SARI HATAYI ÇÖZEN KOD:
+    // "as bool?" diyerek güvenli çeviriyoruz, "?? false" diyerek boşsa false olsun diyoruz.
+    bool isSent = TempData["IsSent"] as bool? ?? false;
+}
+
+<div style="padding-top: 120px; padding-bottom: 100px;">
+    
+
+<div style="padding-top: 120px; padding-bottom: 100px;">
+    
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-center">
+                <h1 class="display-1 fw-900 text-uppercase mb-4" style="font-weight: 900;">
+                    @(isTurkish ? "İletişime Geç" : "Get In Touch")
+                </h1>
+                <p class="text-secondary mb-5">
+                    @(isTurkish ? "Bir oyunun mu var? Bir sorun mu? Yoksa sadece merhaba mı demek istiyorsun?" : "Got a game? A question? Or just want to say hi?")
+                </p>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="p-5 rounded-5" style="background-color: #111; border: 1px solid #333;">
+                    
+                    @if (isSent)
+                    {
+                        <div class="text-center py-5 fade-in-animation">
+                            <i class="bi bi-check-circle-fill text-success display-1 mb-4"></i>
+                            <h2 class="fw-bold text-white mb-3">
+                                @(isTurkish ? "Mesajınız Alındı!" : "Message Received!")
+                            </h2>
+                            <p class="text-secondary fs-5">
+                                @(isTurkish ? "Bizimle iletişime geçtiğiniz için teşekkürler. En kısa sürede dönüş yapacağız." : "Thanks for contacting us. We will get back to you shortly.")
+                            </p>
+                            <a asp-action="Index" class="btn btn-outline-light rounded-pill mt-4 px-4">
+                                @(isTurkish ? "Yeni Mesaj Gönder" : "Send New Message")
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <form asp-action="SendMessage" method="post">
+                            <div class="mb-4">
+                                <label class="form-label text-secondary text-uppercase fw-bold" style="font-size: 0.8rem;">
+                                    @(isTurkish ? "E-Posta Adresiniz" : "Your Email")
+                                </label>
+                                <input type="email" name="email" class="form-control form-dark p-3" placeholder="name@example.com" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label text-secondary text-uppercase fw-bold" style="font-size: 0.8rem;">
+                                    @(isTurkish ? "Konu" : "Subject")
+                                </label>
+                                <select name="subject" class="form-select form-dark p-3">
+                                    <option>@(isTurkish ? "Yayıncılık Başvurusu" : "Publishing Inquiry")</option>
+                                    <option>@(isTurkish ? "İş Başvurusu" : "Job Application")</option>
+                                    <option>@(isTurkish ? "Diğer" : "Other")</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label text-secondary text-uppercase fw-bold" style="font-size: 0.8rem;">
+                                    @(isTurkish ? "Mesaj" : "Message")
+                                </label>
+                                <textarea name="message" class="form-control form-dark p-3" rows="5" 
+                                          placeholder="@(isTurkish ? "Bize her şeyi anlat..." : "Tell us everything...")" required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-light w-100 py-3 rounded-pill fw-bold text-uppercase">
+                                @(isTurkish ? "Mesaj Gönder" : "Send Message")
+                            </button>
+                        </form>
+                    }
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .fade-in-animation {
+        animation: fadeIn 0.8s ease-in-out;
+    }
+    @@keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>

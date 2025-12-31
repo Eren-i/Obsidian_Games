@@ -1,0 +1,67 @@
+@using System.Globalization
+@{
+    ViewData["Title"] = "Studio";
+    bool isTurkish = CultureInfo.CurrentUICulture.Name == "tr-TR";
+}
+
+<div style="padding-top: 150px; padding-bottom: 100px; background-color: #000; min-height: 100vh; overflow-x: hidden;">
+    
+    <div class="container text-center mb-5 position-relative">
+        <h1 class="display-1 fw-900 text-uppercase position-absolute top-50 start-50 translate-middle" 
+            style="font-size: 10rem; color: rgba(255,255,255,0.02); z-index: 0; user-select: none;">
+            OBSIDIAN
+        </h1>
+
+        <div style="position: relative; z-index: 1;">
+            <h1 class="display-2 fw-900 text-uppercase mb-4 text-white">
+                @(isTurkish ? "Biz Yaratıcıyız" : "We Are Makers")
+            </h1>
+            <p class="lead text-secondary mx-auto fs-4" style="max-width: 800px;">
+                @(isTurkish ? "Sadece oyun oynamıyoruz; mobil eğlencenin geleceğini tanımlıyoruz." : "We don't just play games; we define the future of mobile entertainment.")
+            </p>
+        </div>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-5 h-100 rounded-4 text-center" style="background-color: #0a0a0a; border: 1px solid #333;">
+                    <div class="mb-4"><i class="bi bi-lightning-charge-fill text-white display-3"></i></div>
+                    <h3 class="fw-bold text-white mb-3">@(isTurkish ? "Hız" : "Speed")</h3>
+                    <p class="text-secondary">@(isTurkish ? "Fikirden oyuna rekor sürede geçiyoruz. Hız bizim DNA'mızda var." : "From idea to game in record time. Speed is in our DNA.")</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-5 h-100 rounded-4 text-center" style="background-color: #0a0a0a; border: 1px solid #333;">
+                    <div class="mb-4"><i class="bi bi-lightbulb-fill text-white display-3"></i></div>
+                    <h3 class="fw-bold text-white mb-3">@(isTurkish ? "İnovasyon" : "Innovation")</h3>
+                    <p class="text-secondary">@(isTurkish ? "Kuralları yıkıyoruz. Her gün yeni bir oyun türü icat ediyoruz." : "We break the rules. We invent a new genre every day.")</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-5 h-100 rounded-4 text-center" style="background-color: #0a0a0a; border: 1px solid #333;">
+                    <div class="mb-4"><i class="bi bi-people-fill text-white display-3"></i></div>
+                    <h3 class="fw-bold text-white mb-3">@(isTurkish ? "Tutku" : "Passion")</h3>
+                    <p class="text-secondary">@(isTurkish ? "Milyonlara ulaşan oyunlar yapmak için tutkuyla çalışıyoruz." : "We work with passion to create games that reach millions.")</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-5 pt-5">
+        <div class="row text-center">
+            <div class="col-md-4">
+                <h2 class="display-2 fw-bold text-white">6B+</h2>
+                <p class="text-uppercase text-secondary fw-bold" style="letter-spacing: 2px;">@(isTurkish ? "İndirme" : "Downloads")</p>
+            </div>
+            <div class="col-md-4">
+                <h2 class="display-2 fw-bold text-white">200+</h2>
+                <p class="text-uppercase text-secondary fw-bold" style="letter-spacing: 2px;">@(isTurkish ? "Oyun" : "Games")</p>
+            </div>
+            <div class="col-md-4">
+                <h2 class="display-2 fw-bold text-white">15</h2>
+                <p class="text-uppercase text-secondary fw-bold" style="letter-spacing: 2px;">@(isTurkish ? "Ofis" : "Studios")</p>
+            </div>
+        </div>
+    </div>
+</div>
